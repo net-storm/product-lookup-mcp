@@ -1,0 +1,14 @@
+[Unit]
+Description=MCP gateway
+After=network-online.target product-lookup.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/product-lookup/gateway
+EnvironmentFile=/etc/mcp-gateway.env
+ExecStart=/opt/mcp-gateway-venv/bin/python gateway.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
