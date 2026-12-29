@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "product-lookup-mcp"
+version = "0.1.0"
+description = "MCP server that looks up product names and package sizes by barcode (names and sizes only, no prices)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=1.10,<2",
+    "pydantic-settings>=2.2,<3.0",
+    "requests>=2.31,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2,<9.0",
+]
+
+[project.scripts]
+product-lookup-mcp = "product_lookup_mcp.server:main"
+
+[tool.setuptools]
+packages = ["product_lookup_mcp", "product_lookup_mcp.providers"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

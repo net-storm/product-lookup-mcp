@@ -1,0 +1,14 @@
+[Unit]
+Description=product-lookup MCP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/product-lookup
+EnvironmentFile=/etc/product-lookup.env
+ExecStart=/opt/product-lookup/.venv/bin/product-lookup-mcp
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
